@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyaudit"
+version = "1.0.0"
+description = "Static analysis, evolution metrics, and guided fuzzing for Python projects"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "songhahaha66", email = "songhahaha66@qq.com" },
+  { name = "Suncloyum", email = "209761234+Suncloyum@users.noreply.github.com" },
+  { name = "zhengX7", email = "313749669+zhengX7@users.noreply.github.com" },
+  { name = "zzy12345zzy", email = "373115336+zzy12345zzy@users.noreply.github.com" },
+  { name = "Igana1", email = "373117294+Igana1@users.noreply.github.com" },
+]
+dependencies = [
+  "GitPython>=3.1.43",
+  "hypothesis>=6.100",
+  "jinja2>=3.1",
+  "libcst>=1.4",
+  "matplotlib>=3.8",
+  "pydantic>=2.7",
+  "pysnooper>=1.2",
+  "rich>=13.7",
+  "typer>=0.12",
+  "z3-solver>=4.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.11",
+  "pytest>=8.2",
+  "pytest-cov>=5.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+pyaudit = "pyaudit.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+packages = ["pyaudit"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["z3", "libcst", "hypothesis", "pysnooper", "git", "matplotlib", "jinja2", "typer", "rich"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "--cov=pyaudit --cov-report=term-missing --cov-fail-under=80"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["pyaudit"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "pragma: no cover",
+  "if TYPE_CHECKING:",
+  "if __name__ == .__main__.:",
+]
