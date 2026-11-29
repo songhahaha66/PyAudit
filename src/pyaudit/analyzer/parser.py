@@ -86,12 +86,21 @@ _TERMINATORS = (ast.Return, ast.Raise, ast.Continue, ast.Break)
 
 
 def _terminates(statements: Iterable[ast.stmt]) -> bool:
-    """Return whether the block ends with an explicit return or raise."""
+    """Return whether every control-flow path through ``statements`` exits early."""
 
     body = list(statements)
     if not body:
         return False
-    return isinstance(body[-1], (ast.Return, ast.Raise))
+    last = body[-1]
+    if isinstance(last, _TERMINATORS):
+        return True
+    if isinstance(last, ast.If) and last.orelse:
+        return _terminates(last.body) and _terminates(last.orelse)
+    if isinstance(last, ast.Try):
+        handlers_exit = all(_terminates(handler.body) for handler in last.handlers)
+        body_exit = _terminates(last.body) and (not last.orelse or _terminates(last.orelse))
+        return handlers_exit and body_exit
+    return False
 
 
 class _BodyInspector:
