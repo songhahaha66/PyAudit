@@ -68,13 +68,44 @@ def _bar_chart(title: str, counts: dict[str, int]) -> str:
 
 def _line_chart(title: str, points: list[tuple[str, float]], ylabel: str) -> str:
     width, height = 720, 320
+    left, right, top, bottom = 64, 28, 52, 64
+    plot_w = width - left - right
+    plot_h = height - top - bottom
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">',
-        f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
-        f'<text x="{width / 2}" y="30" text-anchor="middle" font-size="16">{_esc(title)} ({_esc(ylabel)})</text>',
-        f'<text x="{width / 2}" y="{height / 2}" text-anchor="middle" fill="#6b7280">{len(points)} points</text>',
-        "</svg>",
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">',
+        f'<rect width="{width}" height="{height}" rx="14" fill="#ffffff"/>',
+        f'<text x="{width / 2}" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">{_esc(title)}</text>',
     ]
+    if not points:
+        parts.append(
+            f'<text x="{width / 2}" y="{height / 2}" text-anchor="middle" fill="#6b7280">No evolution data</text>'
+        )
+    else:
+        max_y = max(max(value for _, value in points), 1.0) * 1.15
+        coords: list[tuple[float, float]] = []
+        for idx, (_, value) in enumerate(points):
+            x = left + (plot_w * idx / max(1, len(points) - 1))
+            y = top + plot_h * (1 - value / max_y)
+            coords.append((x, y))
+        polyline = " ".join(f"{x:.1f},{y:.1f}" for x, y in coords)
+        parts.extend(
+            [
+                f'<line x1="{left}" y1="{top + plot_h}" x2="{width - right}" y2="{top + plot_h}" stroke="#d1d5db"/>',
+                f'<line x1="{left}" y1="{top}" x2="{left}" y2="{top + plot_h}" stroke="#d1d5db"/>',
+                f'<polyline points="{polyline}" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round"/>',
+                f'<text x="16" y="{top + plot_h / 2}" transform="rotate(-90 16 {top + plot_h / 2})" text-anchor="middle" font-size="11" fill="#4b5563">{_esc(ylabel)}</text>',
+            ]
+        )
+        for idx, ((label, value), (x, y)) in enumerate(zip(points, coords, strict=True)):
+            if idx in {0, len(points) - 1, len(points) // 2}:
+                parts.extend(
+                    [
+                        f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#4f46e5"/>',
+                        f'<text x="{x:.1f}" y="{max(top + 10, y - 10):.1f}" text-anchor="middle" font-size="10" fill="#111827">{value:.2f}</text>',
+                        f'<text x="{x:.1f}" y="{height - 28}" text-anchor="middle" font-size="10" fill="#374151">{_esc(label)}</text>',
+                    ]
+                )
+    parts.append("</svg>")
     return "\n".join(parts)
 
 
