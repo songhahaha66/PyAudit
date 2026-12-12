@@ -22,18 +22,20 @@ def _display_path(path: Path, repo_root: Path) -> str:
         return str(resolved)
 
 
-def _finding_record(finding: Any) -> dict[str, Any]:
+def _finding_record(finding: Any, base_root: Path) -> dict[str, Any]:
     return {
         "rule_id": finding.rule_id,
-        "file_path": finding.file_path,
+        "file_path": _display_path(Path(finding.file_path), base_root),
         "lineno": finding.lineno,
         "severity": finding.severity,
         "message": finding.message,
     }
 
 
-def evaluate_fixtures(fixtures_root: Path) -> dict[str, Any]:
-    """Run every vulnerable and clean fixture and compute detection/false positives.""" 
+def evaluate_fixtures(fixtures_root: Path, repo_root: Path | None = None) -> dict[str, Any]:
+    """Run every vulnerable and clean fixture and compute detection/false positives."""
+
+    base_root = repo_root or fixtures_root.parent.parent
     vulnerable_files = sorted((fixtures_root / "vulnerable").glob("*.py"))
     clean_files = sorted((fixtures_root / "clean").glob("*.py"))
     cases: list[dict[str, Any]] = []
@@ -55,7 +57,7 @@ def evaluate_fixtures(fixtures_root: Path) -> dict[str, Any]:
                 "expected_rule": expected,
                 "detected": detected,
                 "false_positives": sum(rule != expected for rule in actual_rules),
-                "findings": [_finding_record(item) for item in findings],
+                "findings": [_finding_record(item, base_root) for item in findings],
                 "seed_count": len(seeds),
                 "function_count": len(functions),
             }
@@ -71,7 +73,7 @@ def evaluate_fixtures(fixtures_root: Path) -> dict[str, Any]:
                 "expected_rule": None,
                 "detected": False,
                 "false_positives": len(findings),
-                "findings": [_finding_record(item) for item in findings],
+                "findings": [_finding_record(item, base_root) for item in findings],
                 "seed_count": len(seeds),
                 "function_count": len(functions),
             }
@@ -207,7 +209,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    report = evaluate_fixtures(args.fixtures.resolve())
+    report = evaluate_fixtures(args.fixtures.resolve(), repo_root=repo_root)
     report["fixture_root"] = _display_path(args.fixtures.resolve(), repo_root)
     report["targets"] = evaluate_targets([item.resolve() for item in args.target])
     for target_result in report["targets"]:
