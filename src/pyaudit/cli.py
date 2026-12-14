@@ -246,6 +246,25 @@ def fuzz(
 
 
 @app.command()
+def evolve(
+    repo: Annotated[Path, typer.Argument(exists=True, readable=True, help="Local Git repository.")],
+    db: Annotated[Path, typer.Option("--db", help="SQLite result database.")] = Path("pyaudit.db"),
+    session_id: Annotated[
+        str | None, typer.Option("--session-id", help="Reuse or name a session.")
+    ] = None,
+    limit: Annotated[int, typer.Option(min=1, help="Maximum commits to inspect.")] = 50,
+) -> None:
+    """Collect repository evolution metrics from Git history."""
+
+    with Storage(db) as storage:
+        sid = _ensure_session(storage, session_id, repo, "evolve")
+        metrics = _store_evolution(storage, sid, repo, limit)
+        storage.finish_session(sid)
+    console.print(f"Session [bold]{sid}[/bold]: {len(metrics)} commits analyzed.")
+    _print_metrics(metrics)
+
+
+@app.command()
 def report(
     db: Annotated[Path, typer.Option("--db", exists=True, help="SQLite result database.")] = Path(
         "pyaudit.db"
@@ -270,6 +289,46 @@ def report(
             raise typer.Exit(code=1)
         artifacts = generate_report(storage, selected, out)
     console.print(f"Report generated for session [bold]{selected}[/bold].")
+    _print_artifacts(artifacts)
+
+
+@app.command()
+def run(
+    target: Annotated[
+        Path, typer.Argument(exists=True, readable=True, help="File or directory to audit.")
+    ],
+    out: Annotated[Path, typer.Option("--out", help="Output directory.")] = Path("pyaudit_out"),
+    n_cases: Annotated[int, typer.Option(min=1, help="Number of cases per function.")] = 32,
+    seed: Annotated[int, typer.Option(help="Deterministic random seed.")] = 0,
+    timeout_ms: Annotated[
+        int, typer.Option(min=1, help="Per-query Z3 timeout in milliseconds.")
+    ] = 1000,
+    timeout_s: Annotated[float, typer.Option(min=0.1, help="Hard timeout per subprocess.")] = 5.0,
+    limit: Annotated[int, typer.Option(min=1, help="Maximum commits to inspect.")] = 50,
+    trace: Annotated[bool, typer.Option("--trace/--no-trace", help="Record crash traces.")] = True,
+) -> None:
+    """Run the full scan, fuzz, trace, evolution, and report pipeline."""
+
+    out.mkdir(parents=True, exist_ok=True)
+    db = out / "pyaudit.db"
+    with Storage(db) as storage:
+        sid = storage.create_session(
+            target,
+            "run",
+            metadata={"out": str(out), "seed": seed, "n_cases": n_cases},
+        )
+        functions = analyze_path(target)
+        findings, seeds = _store_scan(storage, sid, functions, timeout_ms)
+        crashes = _store_fuzz(storage, sid, functions, seeds, n_cases, seed, timeout_s, trace)
+        metrics = _store_evolution(storage, sid, target, limit)
+        storage.finish_session(sid)
+        artifacts = generate_report(storage, sid, out)
+    console.print(
+        f"Session [bold]{sid}[/bold]: {len(functions)} functions, "
+        f"{len(findings)} findings, {len(crashes)} crashes, {len(metrics)} commits."
+    )
+    _print_findings(findings)
+    _print_crashes(crashes)
     _print_artifacts(artifacts)
 
 
