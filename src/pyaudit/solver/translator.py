@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import itertools
+import math
 import operator
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -21,6 +22,8 @@ BOOL_DOMAIN: tuple[bool, ...] = (False, True)
 FLOAT_DOMAIN: tuple[float, ...] = (-10.0, -1.0, 0.0, 0.5, 1.0, 2.5, 10.0)
 STR_DOMAIN: tuple[str, ...] = ("", "0", "a", "abc", "xyz")
 LIST_DOMAIN: tuple[list[int], ...] = ([], [0], [1, 2, 3])
+MAX_FALLBACK_COMBINATIONS = 4096
+_FALLBACK_BUILTINS = frozenset({"len", "abs", "min", "max"})
 
 
 @dataclass(frozen=True)
@@ -114,8 +117,9 @@ def _eval_node(node: ast.AST, env: dict[str, Any]) -> Any:
             raise KeyError(node.id)
         return env[node.id]
     if isinstance(node, ast.BoolOp):
-        values = [_eval_node(value, env) for value in node.values]
-        return all(values) if isinstance(node.op, ast.And) else any(values)
+        if isinstance(node.op, ast.And):
+            return all(_eval_node(value, env) for value in node.values)
+        return any(_eval_node(value, env) for value in node.values)
     if isinstance(node, ast.UnaryOp):
         value = _eval_node(node.operand, env)
         if isinstance(node.op, ast.Not):
@@ -167,7 +171,7 @@ def evaluate_condition(condition: str, env: dict[str, Any]) -> bool | None:
     try:
         tree = ast.parse(condition, mode="eval")
         return bool(_eval_node(tree, env))
-    except (ArithmeticError, KeyError, TypeError, ValueError, SyntaxError):
+    except (ArithmeticError, LookupError, TypeError, ValueError, SyntaxError):
         return None
 
 
@@ -181,11 +185,109 @@ def _assignments(params: Iterable[ParamSpec]) -> Iterable[dict[str, Any]]:
         yield {param.name: value for param, value in zip(params, values, strict=True)}
 
 
+def _collect_fallback_names(node: ast.AST, names: set[str]) -> bool:
+    if isinstance(node, ast.Expression):
+        return _collect_fallback_names(node.body, names)
+    if isinstance(node, ast.Constant):
+        return True
+    if isinstance(node, ast.Name):
+        names.add(node.id)
+        return True
+    if isinstance(node, ast.BoolOp):
+        return all(_collect_fallback_names(value, names) for value in node.values)
+    if isinstance(node, ast.UnaryOp):
+        return isinstance(node.op, (ast.Not, ast.USub, ast.UAdd)) and _collect_fallback_names(
+            node.operand, names
+        )
+    if isinstance(node, ast.BinOp):
+        return (
+            isinstance(
+                node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.FloorDiv, ast.Mod, ast.Pow)
+            )
+            and _collect_fallback_names(node.left, names)
+            and _collect_fallback_names(node.right, names)
+        )
+    if isinstance(node, ast.Compare):
+        return _collect_fallback_names(node.left, names) and all(
+            _collect_fallback_names(comp, names) for comp in node.comparators
+        )
+    if isinstance(node, ast.IfExp):
+        return (
+            _collect_fallback_names(node.test, names)
+            and _collect_fallback_names(node.body, names)
+            and _collect_fallback_names(node.orelse, names)
+        )
+    if isinstance(node, (ast.List, ast.Tuple, ast.Set)):
+        return all(_collect_fallback_names(elt, names) for elt in node.elts)
+    if isinstance(node, ast.Subscript):
+        return _collect_fallback_names(node.value, names) and _collect_fallback_names(
+            node.slice, names
+        )
+    if (
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id in _FALLBACK_BUILTINS
+        and not node.keywords
+    ):
+        return all(_collect_fallback_names(arg, names) for arg in node.args)
+    return False
+
+
+def _is_nullable(param: ParamSpec) -> bool:
+    if param.default == "None" or param.annotation is None:
+        return True
+    lowered = param.annotation.lower()
+    return "none" in lowered or "optional" in lowered or "any" in lowered
+
+
+def _uses_none_check(tree: ast.AST) -> bool:
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and node.value is None:
+            return True
+        if isinstance(node, ast.Compare) and any(
+            isinstance(op, (ast.Is, ast.IsNot)) for op in node.ops
+        ):
+            return True
+    return False
+
+
 def _fallback_check(condition: str, params: Iterable[ParamSpec]) -> SolveResult:
+    try:
+        tree = ast.parse(condition, mode="eval")
+    except SyntaxError:
+        return SolveResult("unknown", None)
+
+    referenced: set[str] = set()
+    if not _collect_fallback_names(tree, referenced):
+        return SolveResult("unknown", None)
+
+    param_map = {param.name: param for param in params}
+    if any(name not in param_map for name in referenced):
+        return SolveResult("unknown", None)
+
+    active_params = [param_map[name] for name in sorted(referenced)]
+    include_none = _uses_none_check(tree)
+    domains = [
+        (*domain_for_param(param), None)
+        if include_none and _is_nullable(param)
+        else domain_for_param(param)
+        for param in active_params
+    ]
+    if domains and math.prod(len(domain) for domain in domains) > MAX_FALLBACK_COMBINATIONS:
+        return SolveResult("unknown", None)
+
     evaluated = False
-    for env in _assignments(params):
-        result = evaluate_condition(condition, env)
-        if result is None:
+    if not active_params:
+        envs: Iterable[dict[str, Any]] = ({},)
+    else:
+        envs = (
+            {param.name: value for param, value in zip(active_params, values, strict=True)}
+            for values in itertools.product(*domains)
+        )
+    for env in envs:
+        try:
+            result = bool(_eval_node(tree, env))
+        except (ArithmeticError, LookupError, TypeError, ValueError):
             continue
         evaluated = True
         if result:

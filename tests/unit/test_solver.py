@@ -236,3 +236,26 @@ def test_solve_functions_aggregates_multiple_functions() -> None:
     assert [item.rule_id for item in findings] == ["R004"]
     assert seeds
 
+
+def test_fallback_prunes_unsupported_and_wide_signatures_fast() -> None:
+    wide_params = [ParamSpec(name=f"p{i}", annotation="int") for i in range(12)]
+    assert check_condition("self.callback is not None", wide_params).status == "unknown"
+    assert check_condition("abs(p0) + p1 + p2 + p3 == 0", wide_params).status == "unknown"
+    assert check_condition("len(values) > 0", wide_params).status == "unknown"
+    sat = check_condition("abs(p0) == 2", wide_params)
+    assert sat.status == "sat"
+    assert sat.model is not None
+    assert abs(sat.model["p0"]) == 2
+    assert evaluate_condition("s and s[0] == 'a'", {"s": ""}) is False
+    assert evaluate_condition("s[0] == 'a'", {"s": ""}) is None
+    short_circuit = check_condition("s and s[0] == 'a'", [ParamSpec(name="s", annotation="str")])
+    assert short_circuit.status == "sat"
+
+    nullable = [ParamSpec(name="token", annotation="str | None", default="None")]
+    assert not is_contradiction("token is None", nullable)
+    assert not is_tautology("token is not None", nullable)
+
+    while_true_funcs = analyze_source(
+        "def poll(flag: bool) -> int:\n    while True:\n        if flag:\n            return 1\n"
+    )
+    assert solve_functions(while_true_funcs)[0] == []

@@ -145,7 +145,9 @@ def solve_function(
             continue
 
         if not branch.path_conditions and branch.kind in {"if", "elif", "while"}:
-            if is_tautology(branch.condition, func.params):
+            if not (branch.kind == "while" and branch.condition.strip() == "True") and is_tautology(
+                branch.condition, func.params
+            ):
                 add_finding(
                     StaticFinding(
                         rule_id="R002",
