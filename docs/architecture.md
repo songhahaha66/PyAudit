@@ -77,7 +77,7 @@ flowchart TD
 - 支持 `and`、`or`、`not`、四则/整除/取模运算、链式比较和三元表达式。
 - 根据类型注解映射到 Z3 的 `Bool`、`Int`、`Real` 或 `String`。
 - 每条查询设独立超时（默认 1000 ms）。
-- 遇到 Z3 不可用、表达式超范围或超时时，回退到有限域枚举，按参数类型在固定值域内试探可满足性。
+- 遇到 Z3 不可用、表达式超范围或超时时，回退到有限域枚举。为了避免真实仓库里的宽签名函数卡死，回退只展开条件里实际用到的参数，总组合数上限设为 `MAX_FALLBACK_COMBINATIONS = 4096`（超出直接返回 `unknown`）；布尔运算按 Python 语义短路求值并捕获 `LookupError`；对默认值为 `None`、无注解或标注了 `Optional`/`None` 的参数，在涉及 `None` 判断时把 `None` 放进枚举域。
 
 `solver/rules.py` 实现五条函数级规则：
 
@@ -106,6 +106,7 @@ flowchart TD
 - 目标文件不存在直接返回空列表。
 - 子进程超时转成 `TimeoutExpired`，worker 异常输出转成 `WorkerError`。
 - 单函数最多收 8 个崩溃，防止异常风暴撑爆存储。
+- 传入可选的 `coverage_file` 时，worker 用 `coverage.Coverage(branch=True, config_file=False)` 单独记录该目标文件的覆盖数据，最后由 `measure_coverage()` 调官方 `coverage.Coverage.combine()` 和 `json_report()` 合并出精确的行覆盖率与分支覆盖率。
 
 ### 5.4 Tracer
 
