@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +28,7 @@ def run_fuzz_cases(
     cases: list[dict[str, Any]],
     seed: int = 0,
     timeout_s: float = 5.0,
+    coverage_file: Path | None = None,
 ) -> list[FuzzCrash]:
     """Execute pre-generated cases in a fresh interpreter and convert failures."""
 
@@ -40,6 +42,8 @@ def run_fuzz_cases(
         "seed": seed,
         "positional": [param.name for param in func.params if param.kind == "posonly"],
     }
+    if coverage_file is not None:
+        payload["coverage_file"] = str(coverage_file.resolve())
     try:
         completed = subprocess.run(
             [sys.executable, "-m", "pyaudit.fuzzer.worker"],
@@ -96,6 +100,57 @@ def run_fuzz(
 
     cases = generate_cases(func, seeds=seeds, n_cases=n_cases, seed=seed)
     return run_fuzz_cases(func, cases, seed=seed, timeout_s=timeout_s)
+
+
+def measure_coverage(target_files: list[Path], data_files: list[Path]) -> dict[str, Any]:
+    """Combine worker coverage files and compute line/branch coverage via coverage.py."""
+
+    empty: dict[str, Any] = {
+        "available": False,
+        "num_statements": 0,
+        "covered_lines": 0,
+        "line_coverage_pct": 0.0,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "branch_coverage_pct": 0.0,
+        "percent_covered": 0.0,
+    }
+    try:
+        import coverage
+    except ImportError:  # pragma: no cover - optional dependency path
+        return empty
+
+    resolved_targets = sorted({str(path.resolve()) for path in target_files if path.is_file()})
+    existing_data = [str(path.resolve()) for path in data_files if path.is_file()]
+    if not resolved_targets or not existing_data:
+        return {**empty, "available": True}
+
+    with tempfile.TemporaryDirectory(prefix="pyaudit-cov-") as tmp_dir:
+        tmp_path = Path(tmp_dir)
+        combined_file = tmp_path / ".coverage"
+        report_file = tmp_path / "coverage.json"
+        cov = coverage.Coverage(branch=True, config_file=False, data_file=str(combined_file))
+        cov.combine(data_paths=existing_data, strict=False, keep=True)
+        cov.json_report(morfs=resolved_targets, outfile=str(report_file))
+        report = json.loads(report_file.read_text(encoding="utf-8"))
+
+    totals = report.get("totals", {})
+    num_statements = int(totals.get("num_statements", 0))
+    covered_lines = int(totals.get("covered_lines", 0))
+    num_branches = int(totals.get("num_branches", 0))
+    covered_branches = int(totals.get("covered_branches", 0))
+    line_pct = (covered_lines / num_statements * 100.0) if num_statements else 0.0
+    branch_pct = (covered_branches / num_branches * 100.0) if num_branches else 0.0
+    return {
+        "available": True,
+        "num_statements": num_statements,
+        "covered_lines": covered_lines,
+        "line_coverage_pct": round(line_pct, 2),
+        "num_branches": num_branches,
+        "covered_branches": covered_branches,
+        "branch_coverage_pct": round(branch_pct, 2),
+        "percent_covered": round(float(totals.get("percent_covered", 0.0)), 2),
+    }
 
 
 def run_fuzz_batch(

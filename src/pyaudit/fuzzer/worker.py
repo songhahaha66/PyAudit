@@ -26,6 +26,30 @@ def _load_function(file_path: str, qualname: str) -> Any:
     return target
 
 
+def _start_coverage(coverage_file: str | None, file_path: str) -> Any | None:
+    if not coverage_file:
+        return None
+    try:
+        import coverage
+    except ImportError:  # pragma: no cover - optional dev dependency
+        return None
+    cov = coverage.Coverage(
+        branch=True,
+        config_file=False,
+        data_file=coverage_file,
+        include=[file_path],
+    )
+    cov.start()
+    return cov
+
+
+def _stop_coverage(cov: Any | None) -> None:
+    if cov is None:
+        return
+    cov.stop()
+    cov.save()
+
+
 def run_payload(payload: dict[str, Any]) -> list[dict[str, Any]]:
     """Execute one serialized fuzz batch and return crash records."""
 
@@ -33,36 +57,41 @@ def run_payload(payload: dict[str, Any]) -> list[dict[str, Any]]:
     qualname = str(payload["func_qualname"])
     seed = payload.get("seed")
     positional_names = [str(name) for name in payload.get("positional", [])]
+    coverage_file = payload.get("coverage_file")
+    cov = _start_coverage(str(coverage_file) if coverage_file else None, file_path)
     try:
-        target = _load_function(file_path, qualname)
-    except BaseException:
-        return [
-            {
-                "failing_args": {},
-                "exception_type": "ImportError",
-                "traceback": traceback.format_exc(),
-            }
-        ]
-    crashes: list[dict[str, Any]] = []
-    for case in payload.get("cases", []):
-        sink = io.StringIO()
-        args = [case[name] for name in positional_names if name in case]
-        kwargs = {key: value for key, value in case.items() if key not in positional_names}
         try:
-            with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
-                target(*args, **kwargs)
-        except BaseException as exc:
-            crashes.append(
+            target = _load_function(file_path, qualname)
+        except BaseException:
+            return [
                 {
-                    "failing_args": case,
-                    "exception_type": type(exc).__name__,
+                    "failing_args": {},
+                    "exception_type": "ImportError",
                     "traceback": traceback.format_exc(),
-                    "seed": seed,
                 }
-            )
-            if len(crashes) >= 8:
-                break
-    return crashes
+            ]
+        crashes: list[dict[str, Any]] = []
+        for case in payload.get("cases", []):
+            sink = io.StringIO()
+            args = [case[name] for name in positional_names if name in case]
+            kwargs = {key: value for key, value in case.items() if key not in positional_names}
+            try:
+                with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+                    target(*args, **kwargs)
+            except BaseException as exc:
+                crashes.append(
+                    {
+                        "failing_args": case,
+                        "exception_type": type(exc).__name__,
+                        "traceback": traceback.format_exc(),
+                        "seed": seed,
+                    }
+                )
+                if len(crashes) >= 8:
+                    break
+        return crashes
+    finally:
+        _stop_coverage(cov)
 
 
 def main() -> int:

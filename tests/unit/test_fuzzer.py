@@ -287,3 +287,51 @@ def test_run_fuzz_handles_missing_file_timeout_and_bad_worker_output(
     assert normalized[1].traceback == ""
     assert normalized[1].seed == 11
 
+
+def test_run_fuzz_cases_collects_branch_coverage(tmp_path: Path) -> None:
+    target = tmp_path / "branches.py"
+    target.write_text(
+        "def classify(value: int) -> str:\n"
+        "    if value == 0:\n"
+        "        return 'zero'\n"
+        "    if value > 10:\n"
+        "        return 'high'\n"
+        "    return 'other'\n",
+        encoding="utf-8",
+    )
+    func = analyze_path(target)[0]
+    cov_partial = tmp_path / "partial.cov"
+    cov_full = tmp_path / "full.cov"
+
+    runner.run_fuzz_cases(func, [{"value": 1}], seed=1, coverage_file=cov_partial)
+    runner.run_fuzz_cases(
+        func,
+        [{"value": 0}, {"value": 20}, {"value": 1}],
+        seed=1,
+        coverage_file=cov_full,
+    )
+    partial_metrics = runner.measure_coverage([target], [cov_partial])
+    full_metrics = runner.measure_coverage([target], [cov_full])
+
+    assert partial_metrics["available"] is True
+    assert full_metrics["available"] is True
+    assert full_metrics["num_branches"] == 4
+    assert full_metrics["covered_branches"] == 4
+    assert full_metrics["branch_coverage_pct"] == 100.0
+    assert partial_metrics["branch_coverage_pct"] < full_metrics["branch_coverage_pct"]
+
+    empty_metrics = runner.measure_coverage([target], [tmp_path / "missing.cov"])
+    assert empty_metrics["available"] is True
+    assert empty_metrics["num_branches"] == 0
+
+    direct_cov = tmp_path / "direct.cov"
+    direct_crashes = worker.run_payload(
+        {
+            "file_path": str(target),
+            "func_qualname": "classify",
+            "cases": [{"value": 0}, {"value": 20}, {"value": 1}],
+            "coverage_file": str(direct_cov),
+        }
+    )
+    assert direct_crashes == []
+    assert runner.measure_coverage([target], [direct_cov])["branch_coverage_pct"] == 100.0

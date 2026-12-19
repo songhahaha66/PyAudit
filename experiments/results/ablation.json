@@ -1,0 +1,884 @@
+{
+  "generated_at": "2026-12-25T03:20:59.681624+00:00",
+  "target": "tests/fixtures/sample_project",
+  "n_cases": 64,
+  "seeds": [
+    7,
+    13,
+    29,
+    42,
+    99
+  ],
+  "random": {
+    "variant": "random",
+    "guided_by_z3": false,
+    "seed_count": 5,
+    "functions": 6,
+    "cases_per_seed": 384,
+    "crashes_total": 81,
+    "crashes_mean": 16.2,
+    "crashes_std": 0.45,
+    "crashing_functions_mean": 2.2,
+    "crashing_functions_std": 0.45,
+    "line_coverage_mean_pct": 85.63,
+    "line_coverage_std_pct": 1.71,
+    "branch_coverage_mean_pct": 77.0,
+    "branch_coverage_std_pct": 2.74,
+    "combined_coverage_mean_pct": 82.31,
+    "combined_coverage_std_pct": 2.11,
+    "elapsed_mean_s": 2.76,
+    "elapsed_std_s": 0.07,
+    "per_function": [
+      {
+        "qualname": "divide",
+        "cases_per_seed": 64,
+        "crashes_mean": 0.2,
+        "crashes_std": 0.45,
+        "hit_seeds": 1,
+        "total_seeds": 5,
+        "exceptions": [
+          "ZeroDivisionError"
+        ]
+      },
+      {
+        "qualname": "guarded_ratio",
+        "cases_per_seed": 64,
+        "crashes_mean": 0.0,
+        "crashes_std": 0.0,
+        "hit_seeds": 0,
+        "total_seeds": 5,
+        "exceptions": []
+      },
+      {
+        "qualname": "fail_on_negative",
+        "cases_per_seed": 64,
+        "crashes_mean": 8.0,
+        "crashes_std": 0.0,
+        "hit_seeds": 5,
+        "total_seeds": 5,
+        "exceptions": [
+          "ValueError"
+        ]
+      },
+      {
+        "qualname": "tier_discount",
+        "cases_per_seed": 64,
+        "crashes_mean": 8.0,
+        "crashes_std": 0.0,
+        "hit_seeds": 5,
+        "total_seeds": 5,
+        "exceptions": [
+          "ValueError"
+        ]
+      },
+      {
+        "qualname": "validate_quota",
+        "cases_per_seed": 64,
+        "crashes_mean": 0.0,
+        "crashes_std": 0.0,
+        "hit_seeds": 0,
+        "total_seeds": 5,
+        "exceptions": []
+      },
+      {
+        "qualname": "normalize_name",
+        "cases_per_seed": 64,
+        "crashes_mean": 0.0,
+        "crashes_std": 0.0,
+        "hit_seeds": 0,
+        "total_seeds": 5,
+        "exceptions": []
+      }
+    ],
+    "runs": [
+      {
+        "variant": "random",
+        "seed": 7,
+        "guided_by_z3": false,
+        "functions": 6,
+        "cases_generated": 384,
+        "crashes": 16,
+        "crashing_functions": [
+          "fail_on_negative",
+          "tier_discount"
+        ],
+        "exception_counts": {
+          "ValueError": 16
+        },
+        "coverage": {
+          "available": true,
+          "num_statements": 32,
+          "covered_lines": 27,
+          "line_coverage_pct": 84.38,
+          "num_branches": 20,
+          "covered_branches": 15,
+          "branch_coverage_pct": 75.0,
+          "percent_covered": 80.77
+        },
+        "elapsed_s": 2.87,
+        "per_function": [
+          {
+            "qualname": "divide",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "guarded_ratio",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "fail_on_negative",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "tier_discount",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "validate_quota",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "normalize_name",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          }
+        ]
+      },
+      {
+        "variant": "random",
+        "seed": 13,
+        "guided_by_z3": false,
+        "functions": 6,
+        "cases_generated": 384,
+        "crashes": 16,
+        "crashing_functions": [
+          "fail_on_negative",
+          "tier_discount"
+        ],
+        "exception_counts": {
+          "ValueError": 16
+        },
+        "coverage": {
+          "available": true,
+          "num_statements": 32,
+          "covered_lines": 28,
+          "line_coverage_pct": 87.5,
+          "num_branches": 20,
+          "covered_branches": 16,
+          "branch_coverage_pct": 80.0,
+          "percent_covered": 84.62
+        },
+        "elapsed_s": 2.7193,
+        "per_function": [
+          {
+            "qualname": "divide",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "guarded_ratio",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "fail_on_negative",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "tier_discount",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "validate_quota",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "normalize_name",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          }
+        ]
+      },
+      {
+        "variant": "random",
+        "seed": 29,
+        "guided_by_z3": false,
+        "functions": 6,
+        "cases_generated": 384,
+        "crashes": 17,
+        "crashing_functions": [
+          "divide",
+          "fail_on_negative",
+          "tier_discount"
+        ],
+        "exception_counts": {
+          "ValueError": 16,
+          "ZeroDivisionError": 1
+        },
+        "coverage": {
+          "available": true,
+          "num_statements": 32,
+          "covered_lines": 28,
+          "line_coverage_pct": 87.5,
+          "num_branches": 20,
+          "covered_branches": 16,
+          "branch_coverage_pct": 80.0,
+          "percent_covered": 84.62
+        },
+        "elapsed_s": 2.7134,
+        "per_function": [
+          {
+            "qualname": "divide",
+            "cases": 64,
+            "crashes": 1,
+            "exceptions": [
+              "ZeroDivisionError"
+            ]
+          },
+          {
+            "qualname": "guarded_ratio",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "fail_on_negative",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "tier_discount",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "validate_quota",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "normalize_name",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          }
+        ]
+      },
+      {
+        "variant": "random",
+        "seed": 42,
+        "guided_by_z3": false,
+        "functions": 6,
+        "cases_generated": 384,
+        "crashes": 16,
+        "crashing_functions": [
+          "fail_on_negative",
+          "tier_discount"
+        ],
+        "exception_counts": {
+          "ValueError": 16
+        },
+        "coverage": {
+          "available": true,
+          "num_statements": 32,
+          "covered_lines": 27,
+          "line_coverage_pct": 84.38,
+          "num_branches": 20,
+          "covered_branches": 15,
+          "branch_coverage_pct": 75.0,
+          "percent_covered": 80.77
+        },
+        "elapsed_s": 2.7669,
+        "per_function": [
+          {
+            "qualname": "divide",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "guarded_ratio",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "fail_on_negative",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "tier_discount",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "validate_quota",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "normalize_name",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          }
+        ]
+      },
+      {
+        "variant": "random",
+        "seed": 99,
+        "guided_by_z3": false,
+        "functions": 6,
+        "cases_generated": 384,
+        "crashes": 16,
+        "crashing_functions": [
+          "fail_on_negative",
+          "tier_discount"
+        ],
+        "exception_counts": {
+          "ValueError": 16
+        },
+        "coverage": {
+          "available": true,
+          "num_statements": 32,
+          "covered_lines": 27,
+          "line_coverage_pct": 84.38,
+          "num_branches": 20,
+          "covered_branches": 15,
+          "branch_coverage_pct": 75.0,
+          "percent_covered": 80.77
+        },
+        "elapsed_s": 2.7239,
+        "per_function": [
+          {
+            "qualname": "divide",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "guarded_ratio",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "fail_on_negative",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "tier_discount",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "validate_quota",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "normalize_name",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          }
+        ]
+      }
+    ]
+  },
+  "guided": {
+    "variant": "z3-guided",
+    "guided_by_z3": true,
+    "seed_count": 5,
+    "functions": 6,
+    "cases_per_seed": 384,
+    "crashes_total": 115,
+    "crashes_mean": 23.0,
+    "crashes_std": 0.0,
+    "crashing_functions_mean": 3.0,
+    "crashing_functions_std": 0.0,
+    "line_coverage_mean_pct": 96.88,
+    "line_coverage_std_pct": 0.0,
+    "branch_coverage_mean_pct": 95.0,
+    "branch_coverage_std_pct": 0.0,
+    "combined_coverage_mean_pct": 96.15,
+    "combined_coverage_std_pct": 0.0,
+    "elapsed_mean_s": 2.8,
+    "elapsed_std_s": 0.26,
+    "per_function": [
+      {
+        "qualname": "divide",
+        "cases_per_seed": 64,
+        "crashes_mean": 7.0,
+        "crashes_std": 0.0,
+        "hit_seeds": 5,
+        "total_seeds": 5,
+        "exceptions": [
+          "ZeroDivisionError"
+        ]
+      },
+      {
+        "qualname": "guarded_ratio",
+        "cases_per_seed": 64,
+        "crashes_mean": 0.0,
+        "crashes_std": 0.0,
+        "hit_seeds": 0,
+        "total_seeds": 5,
+        "exceptions": []
+      },
+      {
+        "qualname": "fail_on_negative",
+        "cases_per_seed": 64,
+        "crashes_mean": 8.0,
+        "crashes_std": 0.0,
+        "hit_seeds": 5,
+        "total_seeds": 5,
+        "exceptions": [
+          "ValueError"
+        ]
+      },
+      {
+        "qualname": "tier_discount",
+        "cases_per_seed": 64,
+        "crashes_mean": 8.0,
+        "crashes_std": 0.0,
+        "hit_seeds": 5,
+        "total_seeds": 5,
+        "exceptions": [
+          "ValueError"
+        ]
+      },
+      {
+        "qualname": "validate_quota",
+        "cases_per_seed": 64,
+        "crashes_mean": 0.0,
+        "crashes_std": 0.0,
+        "hit_seeds": 0,
+        "total_seeds": 5,
+        "exceptions": []
+      },
+      {
+        "qualname": "normalize_name",
+        "cases_per_seed": 64,
+        "crashes_mean": 0.0,
+        "crashes_std": 0.0,
+        "hit_seeds": 0,
+        "total_seeds": 5,
+        "exceptions": []
+      }
+    ],
+    "runs": [
+      {
+        "variant": "z3-guided",
+        "seed": 7,
+        "guided_by_z3": true,
+        "functions": 6,
+        "cases_generated": 384,
+        "crashes": 23,
+        "crashing_functions": [
+          "divide",
+          "fail_on_negative",
+          "tier_discount"
+        ],
+        "exception_counts": {
+          "ValueError": 16,
+          "ZeroDivisionError": 7
+        },
+        "coverage": {
+          "available": true,
+          "num_statements": 32,
+          "covered_lines": 31,
+          "line_coverage_pct": 96.88,
+          "num_branches": 20,
+          "covered_branches": 19,
+          "branch_coverage_pct": 95.0,
+          "percent_covered": 96.15
+        },
+        "elapsed_s": 2.5858,
+        "per_function": [
+          {
+            "qualname": "divide",
+            "cases": 64,
+            "crashes": 7,
+            "exceptions": [
+              "ZeroDivisionError"
+            ]
+          },
+          {
+            "qualname": "guarded_ratio",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "fail_on_negative",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "tier_discount",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "validate_quota",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "normalize_name",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          }
+        ]
+      },
+      {
+        "variant": "z3-guided",
+        "seed": 13,
+        "guided_by_z3": true,
+        "functions": 6,
+        "cases_generated": 384,
+        "crashes": 23,
+        "crashing_functions": [
+          "divide",
+          "fail_on_negative",
+          "tier_discount"
+        ],
+        "exception_counts": {
+          "ValueError": 16,
+          "ZeroDivisionError": 7
+        },
+        "coverage": {
+          "available": true,
+          "num_statements": 32,
+          "covered_lines": 31,
+          "line_coverage_pct": 96.88,
+          "num_branches": 20,
+          "covered_branches": 19,
+          "branch_coverage_pct": 95.0,
+          "percent_covered": 96.15
+        },
+        "elapsed_s": 2.8135,
+        "per_function": [
+          {
+            "qualname": "divide",
+            "cases": 64,
+            "crashes": 7,
+            "exceptions": [
+              "ZeroDivisionError"
+            ]
+          },
+          {
+            "qualname": "guarded_ratio",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "fail_on_negative",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "tier_discount",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "validate_quota",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "normalize_name",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          }
+        ]
+      },
+      {
+        "variant": "z3-guided",
+        "seed": 29,
+        "guided_by_z3": true,
+        "functions": 6,
+        "cases_generated": 384,
+        "crashes": 23,
+        "crashing_functions": [
+          "divide",
+          "fail_on_negative",
+          "tier_discount"
+        ],
+        "exception_counts": {
+          "ValueError": 16,
+          "ZeroDivisionError": 7
+        },
+        "coverage": {
+          "available": true,
+          "num_statements": 32,
+          "covered_lines": 31,
+          "line_coverage_pct": 96.88,
+          "num_branches": 20,
+          "covered_branches": 19,
+          "branch_coverage_pct": 95.0,
+          "percent_covered": 96.15
+        },
+        "elapsed_s": 2.5414,
+        "per_function": [
+          {
+            "qualname": "divide",
+            "cases": 64,
+            "crashes": 7,
+            "exceptions": [
+              "ZeroDivisionError"
+            ]
+          },
+          {
+            "qualname": "guarded_ratio",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "fail_on_negative",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "tier_discount",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "validate_quota",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "normalize_name",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          }
+        ]
+      },
+      {
+        "variant": "z3-guided",
+        "seed": 42,
+        "guided_by_z3": true,
+        "functions": 6,
+        "cases_generated": 384,
+        "crashes": 23,
+        "crashing_functions": [
+          "divide",
+          "fail_on_negative",
+          "tier_discount"
+        ],
+        "exception_counts": {
+          "ValueError": 16,
+          "ZeroDivisionError": 7
+        },
+        "coverage": {
+          "available": true,
+          "num_statements": 32,
+          "covered_lines": 31,
+          "line_coverage_pct": 96.88,
+          "num_branches": 20,
+          "covered_branches": 19,
+          "branch_coverage_pct": 95.0,
+          "percent_covered": 96.15
+        },
+        "elapsed_s": 2.88,
+        "per_function": [
+          {
+            "qualname": "divide",
+            "cases": 64,
+            "crashes": 7,
+            "exceptions": [
+              "ZeroDivisionError"
+            ]
+          },
+          {
+            "qualname": "guarded_ratio",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "fail_on_negative",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "tier_discount",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "validate_quota",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "normalize_name",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          }
+        ]
+      },
+      {
+        "variant": "z3-guided",
+        "seed": 99,
+        "guided_by_z3": true,
+        "functions": 6,
+        "cases_generated": 384,
+        "crashes": 23,
+        "crashing_functions": [
+          "divide",
+          "fail_on_negative",
+          "tier_discount"
+        ],
+        "exception_counts": {
+          "ValueError": 16,
+          "ZeroDivisionError": 7
+        },
+        "coverage": {
+          "available": true,
+          "num_statements": 32,
+          "covered_lines": 31,
+          "line_coverage_pct": 96.88,
+          "num_branches": 20,
+          "covered_branches": 19,
+          "branch_coverage_pct": 95.0,
+          "percent_covered": 96.15
+        },
+        "elapsed_s": 3.1773,
+        "per_function": [
+          {
+            "qualname": "divide",
+            "cases": 64,
+            "crashes": 7,
+            "exceptions": [
+              "ZeroDivisionError"
+            ]
+          },
+          {
+            "qualname": "guarded_ratio",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "fail_on_negative",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "tier_discount",
+            "cases": 64,
+            "crashes": 8,
+            "exceptions": [
+              "ValueError"
+            ]
+          },
+          {
+            "qualname": "validate_quota",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          },
+          {
+            "qualname": "normalize_name",
+            "cases": 64,
+            "crashes": 0,
+            "exceptions": []
+          }
+        ]
+      }
+    ]
+  }
+}
