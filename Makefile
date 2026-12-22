@@ -27,7 +27,7 @@ bench:
 	$(PYTHON) experiments/run_benchmarks.py
 
 ablation:
-	$(PYTHON) experiments/run_ablation.py --n-cases 64 --seed 7
+	$(PYTHON) experiments/run_ablation.py --n-cases 64 --seeds 7,13,29,42,99
 
 clean:
 	rm -rf .coverage .mypy_cache .pytest_cache .ruff_cache htmlcov build dist
