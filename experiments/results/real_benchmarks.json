@@ -1,0 +1,181 @@
+{
+  "generated_at": "2026-12-25T03:19:48.639900+00:00",
+  "timeout_ms": 500,
+  "totals": {
+    "python_files": 44,
+    "function_count": 834,
+    "finding_count": 14,
+    "seed_count": 175,
+    "elapsed_s": 0.6
+  },
+  "repositories": [
+    {
+      "name": "click",
+      "repo_url": "https://github.com/pallets/click.git",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "version_ref": "433aba8",
+      "scan_subdir": "src/click",
+      "python_files": 17,
+      "function_count": 516,
+      "finding_count": 11,
+      "seed_count": 139,
+      "elapsed_s": 0.435,
+      "findings_by_rule": {
+        "R001": 4,
+        "R002": 1,
+        "R003": 0,
+        "R004": 0,
+        "R005": 6
+      },
+      "findings_by_severity": {
+        "high": 4,
+        "medium": 7
+      },
+      "findings": [
+        {
+          "rule_id": "R001",
+          "file_path": "src/click/_termui_impl.py",
+          "lineno": 94,
+          "severity": "high",
+          "message": "Unreachable if branch under `length == -1`"
+        },
+        {
+          "rule_id": "R005",
+          "file_path": "src/click/_textwrap.py",
+          "lineno": 71,
+          "severity": "medium",
+          "message": "Constant index -1 is outside sequence `cur_line` length 0"
+        },
+        {
+          "rule_id": "R005",
+          "file_path": "src/click/_textwrap.py",
+          "lineno": 70,
+          "severity": "medium",
+          "message": "Constant index -1 is outside sequence `cur_line` length 0"
+        },
+        {
+          "rule_id": "R005",
+          "file_path": "src/click/core.py",
+          "lineno": 2265,
+          "severity": "medium",
+          "message": "Constant index 0 is outside sequence `args` length 0"
+        },
+        {
+          "rule_id": "R005",
+          "file_path": "src/click/core.py",
+          "lineno": 2314,
+          "severity": "medium",
+          "message": "Constant index 0 is outside sequence `args` length 0"
+        },
+        {
+          "rule_id": "R001",
+          "file_path": "src/click/core.py",
+          "lineno": 3585,
+          "severity": "high",
+          "message": "Unreachable else branch under `not (prompt is False)`"
+        },
+        {
+          "rule_id": "R005",
+          "file_path": "src/click/core.py",
+          "lineno": 3884,
+          "severity": "medium",
+          "message": "Constant index 0 is outside sequence `possible_names` length 0"
+        },
+        {
+          "rule_id": "R001",
+          "file_path": "src/click/core.py",
+          "lineno": 4321,
+          "severity": "high",
+          "message": "Unreachable if branch under `len(decls) == 1`"
+        },
+        {
+          "rule_id": "R001",
+          "file_path": "src/click/core.py",
+          "lineno": 4325,
+          "severity": "high",
+          "message": "Unreachable else branch under `not (len(decls) == 1)`"
+        },
+        {
+          "rule_id": "R005",
+          "file_path": "src/click/formatting.py",
+          "lineno": 90,
+          "severity": "medium",
+          "message": "Constant index 0 is outside sequence `buf` length 0"
+        },
+        {
+          "rule_id": "R002",
+          "file_path": "src/click/testing.py",
+          "lineno": 397,
+          "severity": "medium",
+          "message": "Redundant condition is always true: `capture not in {'sys', 'fd'}`"
+        }
+      ]
+    },
+    {
+      "name": "requests",
+      "repo_url": "https://github.com/psf/requests.git",
+      "commit_sha": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "version_ref": "76dfda3",
+      "scan_subdir": "src/requests",
+      "python_files": 19,
+      "function_count": 257,
+      "finding_count": 3,
+      "seed_count": 23,
+      "elapsed_s": 0.138,
+      "findings_by_rule": {
+        "R001": 0,
+        "R002": 3,
+        "R003": 0,
+        "R004": 0,
+        "R005": 0
+      },
+      "findings_by_severity": {
+        "medium": 3
+      },
+      "findings": [
+        {
+          "rule_id": "R002",
+          "file_path": "src/requests/models.py",
+          "lineno": 656,
+          "severity": "medium",
+          "message": "Redundant condition is always true: `body is not None`"
+        },
+        {
+          "rule_id": "R002",
+          "file_path": "src/requests/models.py",
+          "lineno": 678,
+          "severity": "medium",
+          "message": "Redundant condition is always false: `auth is None`"
+        },
+        {
+          "rule_id": "R002",
+          "file_path": "src/requests/utils.py",
+          "lineno": 483,
+          "severity": "medium",
+          "message": "Redundant condition is always false: `value and value[0] == value[-1] == '\"'`"
+        }
+      ]
+    },
+    {
+      "name": "itsdangerous",
+      "repo_url": "https://github.com/pallets/itsdangerous.git",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "version_ref": "672971d",
+      "scan_subdir": "src/itsdangerous",
+      "python_files": 8,
+      "function_count": 61,
+      "finding_count": 0,
+      "seed_count": 13,
+      "elapsed_s": 0.027,
+      "findings_by_rule": {
+        "R001": 0,
+        "R002": 0,
+        "R003": 0,
+        "R004": 0,
+        "R005": 0
+      },
+      "findings_by_severity": {},
+      "findings": []
+    }
+  ]
+}
