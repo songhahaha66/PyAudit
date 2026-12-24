@@ -1,0 +1,583 @@
+{
+  "generated_at": "2026-12-25T03:19:47.631603+00:00",
+  "fixture_root": "tests/fixtures",
+  "total_cases": 35,
+  "vulnerable_cases": 24,
+  "clean_cases": 11,
+  "detected_vulnerable_cases": 24,
+  "detection_rate": 1.0,
+  "false_positive_findings": 0,
+  "false_positive_rate": 0.0,
+  "per_rule": {
+    "R001": {
+      "total": 5,
+      "detected": 5,
+      "recall": 1.0
+    },
+    "R002": {
+      "total": 5,
+      "detected": 5,
+      "recall": 1.0
+    },
+    "R003": {
+      "total": 5,
+      "detected": 5,
+      "recall": 1.0
+    },
+    "R004": {
+      "total": 5,
+      "detected": 5,
+      "recall": 1.0
+    },
+    "R005": {
+      "total": 4,
+      "detected": 4,
+      "recall": 1.0
+    }
+  },
+  "cases": [
+    {
+      "file": "r001_contradictory_elif.py",
+      "kind": "vulnerable",
+      "expected_rule": "R001",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R001",
+          "file_path": "tests/fixtures/vulnerable/r001_contradictory_elif.py",
+          "lineno": 7,
+          "severity": "high",
+          "message": "Unreachable elif branch under `value >= 0 and value < 0`"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r001_impossible_range.py",
+      "kind": "vulnerable",
+      "expected_rule": "R001",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R001",
+          "file_path": "tests/fixtures/vulnerable/r001_impossible_range.py",
+          "lineno": 6,
+          "severity": "high",
+          "message": "Unreachable if branch under `value >= 10`"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r001_nested_contradiction.py",
+      "kind": "vulnerable",
+      "expected_rule": "R001",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R001",
+          "file_path": "tests/fixtures/vulnerable/r001_nested_contradiction.py",
+          "lineno": 6,
+          "severity": "high",
+          "message": "Unreachable if branch under `value <= 0`"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r001_unreachable_elif.py",
+      "kind": "vulnerable",
+      "expected_rule": "R001",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R001",
+          "file_path": "tests/fixtures/vulnerable/r001_unreachable_elif.py",
+          "lineno": 7,
+          "severity": "high",
+          "message": "Unreachable elif branch under `value > 10`"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r001_unreachable_while.py",
+      "kind": "vulnerable",
+      "expected_rule": "R001",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R001",
+          "file_path": "tests/fixtures/vulnerable/r001_unreachable_while.py",
+          "lineno": 6,
+          "severity": "high",
+          "message": "Unreachable while branch under `value != 0`"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r002_always_false.py",
+      "kind": "vulnerable",
+      "expected_rule": "R002",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R002",
+          "file_path": "tests/fixtures/vulnerable/r002_always_false.py",
+          "lineno": 5,
+          "severity": "medium",
+          "message": "Redundant condition is always false: `False`"
+        }
+      ],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "r002_always_true.py",
+      "kind": "vulnerable",
+      "expected_rule": "R002",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R002",
+          "file_path": "tests/fixtures/vulnerable/r002_always_true.py",
+          "lineno": 5,
+          "severity": "medium",
+          "message": "Redundant condition is always true: `True`"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r002_constant_equality.py",
+      "kind": "vulnerable",
+      "expected_rule": "R002",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R002",
+          "file_path": "tests/fixtures/vulnerable/r002_constant_equality.py",
+          "lineno": 5,
+          "severity": "medium",
+          "message": "Redundant condition is always true: `1 == 1`"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r002_contradiction_bounds.py",
+      "kind": "vulnerable",
+      "expected_rule": "R002",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R002",
+          "file_path": "tests/fixtures/vulnerable/r002_contradiction_bounds.py",
+          "lineno": 5,
+          "severity": "medium",
+          "message": "Redundant condition is always false: `value > 5 and value < 3`"
+        }
+      ],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "r002_tautology_bounds.py",
+      "kind": "vulnerable",
+      "expected_rule": "R002",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R002",
+          "file_path": "tests/fixtures/vulnerable/r002_tautology_bounds.py",
+          "lineno": 5,
+          "severity": "medium",
+          "message": "Redundant condition is always true: `value >= 0 or value < 0`"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r003_assert_after_guard.py",
+      "kind": "vulnerable",
+      "expected_rule": "R003",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R003",
+          "file_path": "tests/fixtures/vulnerable/r003_assert_after_guard.py",
+          "lineno": 6,
+          "severity": "high",
+          "message": "Parameter precondition conflict: `value > 0`"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r003_assert_in_elif.py",
+      "kind": "vulnerable",
+      "expected_rule": "R003",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R003",
+          "file_path": "tests/fixtures/vulnerable/r003_assert_in_elif.py",
+          "lineno": 8,
+          "severity": "high",
+          "message": "Parameter precondition conflict: `value % 2 == 0`"
+        }
+      ],
+      "seed_count": 2,
+      "function_count": 1
+    },
+    {
+      "file": "r003_assert_in_else.py",
+      "kind": "vulnerable",
+      "expected_rule": "R003",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R003",
+          "file_path": "tests/fixtures/vulnerable/r003_assert_in_else.py",
+          "lineno": 8,
+          "severity": "high",
+          "message": "Parameter precondition conflict: `value > 0`"
+        }
+      ],
+      "seed_count": 2,
+      "function_count": 1
+    },
+    {
+      "file": "r003_conflicting_asserts.py",
+      "kind": "vulnerable",
+      "expected_rule": "R003",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R003",
+          "file_path": "tests/fixtures/vulnerable/r003_conflicting_asserts.py",
+          "lineno": 6,
+          "severity": "high",
+          "message": "Parameter precondition conflict: `value < 5`"
+        }
+      ],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "r003_impossible_assert.py",
+      "kind": "vulnerable",
+      "expected_rule": "R003",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R003",
+          "file_path": "tests/fixtures/vulnerable/r003_impossible_assert.py",
+          "lineno": 5,
+          "severity": "high",
+          "message": "Parameter precondition conflict: `value > 0 and value < 0`"
+        }
+      ],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "r004_default_zero.py",
+      "kind": "vulnerable",
+      "expected_rule": "R004",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R004",
+          "file_path": "tests/fixtures/vulnerable/r004_default_zero.py",
+          "lineno": 5,
+          "severity": "high",
+          "message": "Potential division by zero: denominator `scale` can equal 0"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r004_direct_divide.py",
+      "kind": "vulnerable",
+      "expected_rule": "R004",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R004",
+          "file_path": "tests/fixtures/vulnerable/r004_direct_divide.py",
+          "lineno": 5,
+          "severity": "high",
+          "message": "Potential division by zero: denominator `count` can equal 0"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r004_expression_denominator.py",
+      "kind": "vulnerable",
+      "expected_rule": "R004",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R004",
+          "file_path": "tests/fixtures/vulnerable/r004_expression_denominator.py",
+          "lineno": 5,
+          "severity": "high",
+          "message": "Potential division by zero: denominator `offset + 1` can equal 0"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r004_floor_divide.py",
+      "kind": "vulnerable",
+      "expected_rule": "R004",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R004",
+          "file_path": "tests/fixtures/vulnerable/r004_floor_divide.py",
+          "lineno": 5,
+          "severity": "high",
+          "message": "Potential division by zero: denominator `size` can equal 0"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r004_modulo.py",
+      "kind": "vulnerable",
+      "expected_rule": "R004",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R004",
+          "file_path": "tests/fixtures/vulnerable/r004_modulo.py",
+          "lineno": 5,
+          "severity": "high",
+          "message": "Potential division by zero: denominator `divisor` can equal 0"
+        }
+      ],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "r005_list_index.py",
+      "kind": "vulnerable",
+      "expected_rule": "R005",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R005",
+          "file_path": "tests/fixtures/vulnerable/r005_list_index.py",
+          "lineno": 6,
+          "severity": "medium",
+          "message": "Constant index 3 is outside sequence `values` length 3"
+        }
+      ],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "r005_negative_index.py",
+      "kind": "vulnerable",
+      "expected_rule": "R005",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R005",
+          "file_path": "tests/fixtures/vulnerable/r005_negative_index.py",
+          "lineno": 6,
+          "severity": "medium",
+          "message": "Constant index -4 is outside sequence `values` length 3"
+        }
+      ],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "r005_second_list.py",
+      "kind": "vulnerable",
+      "expected_rule": "R005",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R005",
+          "file_path": "tests/fixtures/vulnerable/r005_second_list.py",
+          "lineno": 6,
+          "severity": "medium",
+          "message": "Constant index 2 is outside sequence `numbers` length 2"
+        }
+      ],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "r005_tuple_index.py",
+      "kind": "vulnerable",
+      "expected_rule": "R005",
+      "detected": true,
+      "false_positives": 0,
+      "findings": [
+        {
+          "rule_id": "R005",
+          "file_path": "tests/fixtures/vulnerable/r005_tuple_index.py",
+          "lineno": 6,
+          "severity": "medium",
+          "message": "Constant index 5 is outside sequence `labels` length 2"
+        }
+      ],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "clean_assert_guard.py",
+      "kind": "clean",
+      "expected_rule": null,
+      "detected": false,
+      "false_positives": 0,
+      "findings": [],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "clean_branching.py",
+      "kind": "clean",
+      "expected_rule": null,
+      "detected": false,
+      "false_positives": 0,
+      "findings": [],
+      "seed_count": 2,
+      "function_count": 1
+    },
+    {
+      "file": "clean_clamp.py",
+      "kind": "clean",
+      "expected_rule": null,
+      "detected": false,
+      "false_positives": 0,
+      "findings": [],
+      "seed_count": 2,
+      "function_count": 1
+    },
+    {
+      "file": "clean_float_branch.py",
+      "kind": "clean",
+      "expected_rule": null,
+      "detected": false,
+      "false_positives": 0,
+      "findings": [],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "clean_guarded_division.py",
+      "kind": "clean",
+      "expected_rule": null,
+      "detected": false,
+      "false_positives": 0,
+      "findings": [],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "clean_index.py",
+      "kind": "clean",
+      "expected_rule": null,
+      "detected": false,
+      "false_positives": 0,
+      "findings": [],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "clean_list_branch.py",
+      "kind": "clean",
+      "expected_rule": null,
+      "detected": false,
+      "false_positives": 0,
+      "findings": [],
+      "seed_count": 1,
+      "function_count": 1
+    },
+    {
+      "file": "clean_loop.py",
+      "kind": "clean",
+      "expected_rule": null,
+      "detected": false,
+      "false_positives": 0,
+      "findings": [],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "clean_modulo_guard.py",
+      "kind": "clean",
+      "expected_rule": null,
+      "detected": false,
+      "false_positives": 0,
+      "findings": [],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "clean_no_branches.py",
+      "kind": "clean",
+      "expected_rule": null,
+      "detected": false,
+      "false_positives": 0,
+      "findings": [],
+      "seed_count": 0,
+      "function_count": 1
+    },
+    {
+      "file": "clean_string_branch.py",
+      "kind": "clean",
+      "expected_rule": null,
+      "detected": false,
+      "false_positives": 0,
+      "findings": [],
+      "seed_count": 1,
+      "function_count": 1
+    }
+  ],
+  "targets": []
+}

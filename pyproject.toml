@@ -20,8 +20,6 @@ authors = [
 dependencies = [
   "GitPython>=3.1.43",
   "hypothesis>=6.100",
-  "jinja2>=3.1",
-  "libcst>=1.4",
   "matplotlib>=3.8",
   "pydantic>=2.7",
   "pysnooper>=1.2",
@@ -32,6 +30,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+  "coverage>=7.6",
   "mypy>=1.11",
   "pytest>=8.2",
   "pytest-cov>=5.0",
@@ -63,7 +62,7 @@ packages = ["pyaudit"]
 mypy_path = "src"
 
 [[tool.mypy.overrides]]
-module = ["z3", "libcst", "hypothesis", "pysnooper", "git", "matplotlib", "jinja2", "typer", "rich"]
+module = ["z3", "hypothesis", "pysnooper", "git", "matplotlib", "typer", "rich"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
